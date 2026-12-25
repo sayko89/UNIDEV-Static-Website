@@ -15,11 +15,15 @@
     <meta property="og:image" content="https://raw.githubusercontent.com/sayko89/UNIDEV-Static-Website/main/docs/hero.png">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="assets/style.css">
+    <script src="assets/theme.js"></script>
 </head>
 <body>
     <header class="site-header">
         <p class="logo">UNIDEV Software</p>
-        <a class="language" href="index.html" lang="en" hreflang="en">English</a>
+        <nav class="tools">
+            <button class="theme" type="button" data-dark="Koyu mod" data-light="Açık mod">Koyu mod</button>
+            <a class="language" href="index.html" lang="en" hreflang="en">English</a>
+        </nav>
     </header>
 
     <main>
@@ -53,12 +57,28 @@
                     <strong>UNIDEV Software</strong>, <em>UNILAB Vision</em> çatısı altında genç ve dinamik
                     yazılımcıları bir araya getirerek inovatif projeler geliştiren bir platformdur.
                 </p>
+                <p class="links">
+                    <a class="button" href="https://unilabvision.com/tr/kariyer">UNILAB Vision'da kariyer</a>
+                    <a href="https://unidevsoftware.com/">UNIDEV sitesi</a>
+                </p>
             </div>
         </div>
 
+        <section class="about" aria-labelledby="about-title">
+            <div class="about-text">
+                <h2 id="about-title">UNIDEV ne yapıyor?</h2>
+                <p>
+                    UNIDEV, UNILAB Vision'ın yazılım birimi. Kendi yazılımlarını geliştiriyor ve yeni yazılım
+                    fikirlerine açık. UNILAB Vision'ın diğer birimleri araştırma, medya, etkinlik ve topluluk alanlarında çalışıyor.
+                </p>
+                <p class="source">Kaynak: <a href="https://unilabvision.com/tr">UNILAB Vision</a>, Aralık 2026</p>
+            </div>
+        </section>
+
         <section class="project" aria-labelledby="project-title">
             <div class="project-text">
-                <h2 id="project-title">UNIDEV için bir de not uygulaması</h2>
+                <h2 id="project-title">İki görev projesi daha</h2>
+                <h3>UNIDEV Notlar, not uygulaması</h3>
                 <p>
                     UNIDEV Notlar, Safiye Özkan'ın UNIDEV'in mobil geliştirici görevi için yaptığı uygulama.
                     Flutter ile yazıldı; Android, iOS ve web'de çalışıyor.
@@ -72,8 +92,19 @@
                     <a class="button" href="https://sayko89.github.io/UNIDEV---Mobile-Notes-App/?demo=1">Tarayıcıda dene</a>
                     <a href="https://github.com/sayko89/UNIDEV---Mobile-Notes-App">Kodu incele</a>
                 </p>
+
+                <h3>Blog API</h3>
+                <p>
+                    Küçük bir blog için REST API. UniVision'ın back-end geliştirici görevi için Flask, SQLAlchemy
+                    ve JWT ile yazıldı. Bütün uç noktalar dokümantasyon sayfasından denenebiliyor.
+                </p>
+                <p class="links">
+                    <a class="button" href="https://blog-api-ni5d.onrender.com/docs/">Canlı dokümanı aç</a>
+                    <a href="https://github.com/sayko89/back-end_developer_assessment">Kodu incele</a>
+                </p>
+                <p class="source">Ücretsiz sunucunun uyanması bir dakika kadar sürebilir.</p>
             </div>
-            <img class="phone" src="assets/notes-app.webp" width="585" height="1266" loading="lazy" alt="Not uygulamasının ana ekranı: yaklaşan hatırlatıcılar, arama alanı, kategori filtreleri ve not listesi.">
+            <img class="phone" src="assets/notes-app.webp" srcset="assets/notes-app-small.webp 292w, assets/notes-app.webp 585w" sizes="212px" width="585" height="1266" loading="lazy" alt="Not uygulamasının ana ekranı: yaklaşan hatırlatıcılar, arama alanı, kategori filtreleri ve not listesi.">
         </section>
     </main>
 

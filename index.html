@@ -15,11 +15,15 @@
     <meta property="og:image" content="https://raw.githubusercontent.com/sayko89/UNIDEV-Static-Website/main/docs/hero.png">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="assets/style.css">
+    <script src="assets/theme.js"></script>
 </head>
 <body>
     <header class="site-header">
         <p class="logo">UNIDEV Software</p>
-        <a class="language" href="tr.html" lang="tr" hreflang="tr">Türkçe</a>
+        <nav class="tools">
+            <button class="theme" type="button" data-dark="Dark mode" data-light="Light mode">Dark mode</button>
+            <a class="language" href="tr.html" lang="tr" hreflang="tr">Türkçe</a>
+        </nav>
     </header>
 
     <main>
@@ -53,12 +57,28 @@
                     <strong>UNIDEV Software</strong> is a platform under <em>UNILAB Vision</em> that brings young,
                     dynamic developers together to build innovative projects.
                 </p>
+                <p class="links">
+                    <a class="button" href="https://unilabvision.com/en/careers">Careers at UNILAB Vision</a>
+                    <a href="https://unidevsoftware.com/">UNIDEV website</a>
+                </p>
             </div>
         </div>
 
+        <section class="about" aria-labelledby="about-title">
+            <div class="about-text">
+                <h2 id="about-title">What UNIDEV does</h2>
+                <p>
+                    UNIDEV is the software unit of UNILAB Vision. It builds its own software and is open to new
+                    software ideas. UNILAB Vision's other units work on research, media, events and community.
+                </p>
+                <p class="source">Source: <a href="https://unilabvision.com/en">UNILAB Vision</a>, December 2026</p>
+            </div>
+        </section>
+
         <section class="project" aria-labelledby="project-title">
             <div class="project-text">
-                <h2 id="project-title">Also built for UNIDEV: a notes app</h2>
+                <h2 id="project-title">Two more task projects</h2>
+                <h3>UNIDEV Notlar, a notes app</h3>
                 <p>
                     UNIDEV Notlar is Safiye Özkan's answer to UNIDEV's mobile developer task. It is written in
                     Flutter and runs on Android, iOS and the web. The app is in Turkish.
@@ -72,8 +92,19 @@
                     <a class="button" href="https://sayko89.github.io/UNIDEV---Mobile-Notes-App/?demo=1">Try it in the browser</a>
                     <a href="https://github.com/sayko89/UNIDEV---Mobile-Notes-App">See the code</a>
                 </p>
+
+                <h3>Blog API</h3>
+                <p>
+                    A REST API for a small blog, written for UniVision's back-end developer task with Flask,
+                    SQLAlchemy and JWT. Every endpoint can be tried from its documentation page.
+                </p>
+                <p class="links">
+                    <a class="button" href="https://blog-api-ni5d.onrender.com/docs/">Open the live docs</a>
+                    <a href="https://github.com/sayko89/back-end_developer_assessment">See the code</a>
+                </p>
+                <p class="source">The free server may take about a minute to wake up.</p>
             </div>
-            <img class="phone" src="assets/notes-app.webp" width="585" height="1266" loading="lazy" alt="The notes app's home screen: upcoming reminders, a search field, category filters and a list of notes.">
+            <img class="phone" src="assets/notes-app.webp" srcset="assets/notes-app-small.webp 292w, assets/notes-app.webp 585w" sizes="212px" width="585" height="1266" loading="lazy" alt="The notes app's home screen: upcoming reminders, a search field, category filters and a list of notes.">
         </section>
     </main>
 

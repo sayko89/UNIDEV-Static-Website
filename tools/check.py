@@ -16,6 +16,7 @@ class Page(HTMLParser):
         attrs = dict(attrs)
         self.tags.append((tag, attrs.get("class")))
         self.links += [attrs[k] for k in ("href", "src") if attrs.get(k)]
+        self.links += [part.split()[0] for part in (attrs.get("srcset") or "").split(",") if part.strip()]
 
 
 errors = []
