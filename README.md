@@ -8,10 +8,15 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/sayko89/UNIDEV-Static-Website/actions/workflows/check.yml"><img src="https://github.com/sayko89/UNIDEV-Static-Website/actions/workflows/check.yml/badge.svg" alt="check"></a>
+</p>
+
+<p align="center">
   <a href="#the-page">The page</a> &nbsp;·&nbsp;
   <a href="#screens">Screens</a> &nbsp;·&nbsp;
   <a href="#run-it">Run it</a> &nbsp;·&nbsp;
   <a href="#how-it-works">How it works</a> &nbsp;·&nbsp;
+  <a href="#checks">Checks</a> &nbsp;·&nbsp;
   <a href="#then-and-now">Then and now</a>
 </p>
 
@@ -37,8 +42,8 @@ It comes in English and Turkish.
 - **Responsive.** The drawing sits above the text on a phone and leads into the heading on a wide screen.
   Checked at 320, 390 and 1280 px without sideways scrolling.
 - **Light and dark**, following the system setting.
-- **Accessible basics.** One `h1`, `header` / `main` / `footer` landmarks, the right `lang` on each page, visible keyboard
-  focus, and the drawing is hidden from screen readers because it is decoration.
+- **Accessible basics.** One `h1`, `header` / `main` / `footer` landmarks, the right `lang` on each page,
+  visible keyboard focus, and the drawing is hidden from screen readers because it is decoration.
 
 <br>
 
@@ -64,12 +69,15 @@ Then open `index.html` in a browser. There is nothing to install.
 ## How it works
 
 ```text
-index.html     the English page, with the drawing as inline SVG
-tr.html        the Turkish page, same structure
-style.css      colours, layout, animation, dark mode and the wide-screen layout
-images/        screenshot of the notes app
-favicon.svg    the same branch motif as a tab icon
-docs/          images for this README
+index.html             the English page, with the drawing as inline SVG
+tr.html                the Turkish page, same structure
+assets/
+  style.css            colours, layout, animation, dark mode and the wide-screen layout
+  favicon.svg          the same branch motif as a tab icon
+  notes-app.webp       screenshot of the notes app
+docs/                  images for this README
+tools/check.py         checks local links and that both pages match
+.github/workflows/     runs the checks on every push
 ```
 
 - **Colours are CSS variables.** Dark mode only changes the variables; no rule is written twice.
@@ -77,6 +85,19 @@ docs/          images for this README
 - **One dash value draws every line.** Each path has `pathLength="1"`, so the same `stroke-dasharray` works
   for all of them whatever their real length.
 - **Sizes scale with `clamp()`**, so the layout needs a single breakpoint, at 52rem.
+
+<br>
+
+## Checks
+
+```bash
+npx html-validate@9 index.html tr.html     # needs Node.js
+python tools/check.py                      # needs Python 3
+```
+
+The first validates the HTML. The second makes sure every local link points to a real file, and that the
+English and Turkish pages have the same structure, so a change made in one is not forgotten in the other.
+[GitHub Actions](.github/workflows/check.yml) runs both on every push.
 
 <br>
 
