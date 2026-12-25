@@ -1,4 +1,4 @@
-/* Renkler */
+/* Colours */
 :root {
     --navy: #1d3557;
     --page: #ffffff;
@@ -19,7 +19,7 @@
     }
 }
 
-/* Temel */
+/* Base */
 *,
 *::before,
 *::after {
@@ -28,7 +28,7 @@
     box-sizing: border-box;
 }
 
-/* Üst ve alt şerit kendi boyunda kalır, ortası ekranı doldurur */
+/* Header and footer keep their own height, the middle fills the screen */
 body {
     min-height: 100vh;
     min-height: 100svh;
@@ -53,7 +53,7 @@ body {
     letter-spacing: 0.01em;
 }
 
-/* Tanıtım: telefonda alt alta */
+/* Intro: stacked on phones */
 .hero {
     display: grid;
     align-content: center;
@@ -125,7 +125,7 @@ h1 {
     font-size: 0.9375rem;
 }
 
-/* Geniş ekranda çizim metne bağlanır */
+/* On wide screens the drawing leads into the text */
 @media (min-width: 52rem) {
     .hero {
         grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);

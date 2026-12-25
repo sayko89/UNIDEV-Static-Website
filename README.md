@@ -19,7 +19,6 @@
 
 A single-page site that introduces **UNIDEV Software**, a platform that brings young developers together
 under UNILAB Vision. It has no JavaScript, no framework, no build step and no external requests.
-The page itself is in Turkish.
 
 <br>
 
@@ -30,7 +29,7 @@ The page itself is in Turkish.
 - **Responsive.** The drawing sits above the text on a phone and leads into the heading on a wide screen.
   Checked at 320, 390 and 1280 px without sideways scrolling.
 - **Light and dark**, following the system setting.
-- **Accessible basics.** One `h1`, `header` / `main` / `footer` landmarks, `lang="tr"`, and the drawing is
+- **Accessible basics.** One `h1`, `header` / `main` / `footer` landmarks, `lang="en"`, and the drawing is
   hidden from screen readers because it is decoration.
 
 <br>
@@ -83,13 +82,14 @@ In December 2026 I reworked it:
 | Fixed 80% width and padding on every screen, narrow text on phones | Layout for phones and for wide screens |
 | The card moved on hover as if it were clickable | No false cues |
 | No description, icon or dark mode | All three added |
+| Page text in Turkish | Page text in English |
 
 <p align="center">
   <img src="docs/before.png" width="560" alt="The original page: a grey card under a navy header, with the footer in the middle of the screen">
   <br><sub>The original page</sub>
 </p>
 
-The introduction text is unchanged. I added a footer line saying that this is not the official site, and a
+The introduction says the same thing as the original, translated from Turkish. I added a footer line saying that this is not the official site, and a
 `noindex` tag so search engines don't list it as one.
 
 <br>
