@@ -1,0 +1,145 @@
+/* Renkler */
+:root {
+    --navy: #1d3557;
+    --page: #ffffff;
+    --heading: #1d3557;
+    --text: #33415c;
+    --branch: #8fb3cc;
+    --trunk: #1d3557;
+    --gutter: clamp(1.25rem, 5vw, 5rem);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --page: #0f1d31;
+        --heading: #f1f6fa;
+        --text: #c3d0de;
+        --branch: #4a7391;
+        --trunk: #dbe9f3;
+    }
+}
+
+/* Temel */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Üst ve alt şerit kendi boyunda kalır, ortası ekranı doldurur */
+body {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--text);
+    background-color: var(--page);
+}
+
+.site-header,
+.site-footer {
+    padding: 1.25rem var(--gutter);
+    color: #ffffff;
+    background-color: var(--navy);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+}
+
+/* Tanıtım: telefonda alt alta */
+.hero {
+    display: grid;
+    align-content: center;
+    gap: 2rem;
+    padding-block: 2.5rem;
+}
+
+.branches {
+    display: block;
+    width: 78%;
+    max-width: 24rem;
+    height: auto;
+}
+
+.branches path {
+    fill: none;
+    stroke-width: 5;
+}
+
+.branch {
+    stroke: var(--branch);
+}
+
+.commit {
+    fill: var(--page);
+    stroke: var(--branch);
+    stroke-width: 5;
+}
+
+.branches .trunk {
+    stroke: var(--trunk);
+    stroke-width: 8;
+}
+
+.head {
+    fill: var(--page);
+    stroke: var(--trunk);
+    stroke-width: 8;
+}
+
+.intro {
+    padding-inline: var(--gutter);
+}
+
+h1 {
+    max-width: 12em;
+    margin-bottom: 1.25rem;
+    font-size: clamp(2rem, 1.3rem + 3vw, 3.75rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--heading);
+    text-wrap: balance;
+}
+
+.intro p {
+    max-width: 34em;
+    font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+}
+
+.intro strong {
+    color: var(--heading);
+}
+
+.site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 2rem;
+    font-size: 0.9375rem;
+}
+
+/* Geniş ekranda çizim metne bağlanır */
+@media (min-width: 52rem) {
+    .hero {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        align-items: center;
+        gap: 0;
+    }
+
+    .branches {
+        width: 100%;
+        max-width: none;
+        max-height: 70vh;
+    }
+
+    .intro {
+        padding-left: clamp(1.5rem, 3vw, 3rem);
+    }
+}
