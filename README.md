@@ -17,8 +17,9 @@
 
 <br>
 
-A single-page site that introduces **UNIDEV Software**, a platform that brings young developers together
+A small site that introduces **UNIDEV Software**, a platform that brings young developers together
 under UNILAB Vision. It has no JavaScript, no framework, no build step and no external requests.
+It comes in English and Turkish.
 
 <br>
 
@@ -26,11 +27,18 @@ under UNILAB Vision. It has no JavaScript, no framework, no build step and no ex
 
 - **One idea in the drawing.** The text says UNIDEV brings developers together, so the page shows it the
   way developers would recognise: separate branches of a commit graph joining one line.
+- **The drawing builds itself** once when the page opens: the branches grow in, then join the trunk. It is a
+  CSS animation, and it is skipped for people who ask their system for reduced motion.
+- **English and Turkish**, as two pages with a link in the header.
+- **A second project.** Below the introduction is
+  [UNIDEV Notlar](https://github.com/sayko89/UNIDEV---Mobile-Notes-App), the notes app I made for UNIDEV's
+  mobile developer task, with a link to its live demo.
+- **Link preview.** Sharing the page shows a title, a short text and an image (Open Graph tags).
 - **Responsive.** The drawing sits above the text on a phone and leads into the heading on a wide screen.
   Checked at 320, 390 and 1280 px without sideways scrolling.
 - **Light and dark**, following the system setting.
-- **Accessible basics.** One `h1`, `header` / `main` / `footer` landmarks, `lang="en"`, and the drawing is
-  hidden from screen readers because it is decoration.
+- **Accessible basics.** One `h1`, `header` / `main` / `footer` landmarks, the right `lang` on each page, visible keyboard
+  focus, and the drawing is hidden from screen readers because it is decoration.
 
 <br>
 
@@ -38,7 +46,7 @@ under UNILAB Vision. It has no JavaScript, no framework, no build step and no ex
 
 | Desktop | Dark | Phone |
 |:---:|:---:|:---:|
-| <img src="docs/desktop.png" width="380" alt="Desktop view in light mode"> | <img src="docs/dark.png" width="380" alt="Desktop view in dark mode"> | <img src="docs/mobile.png" width="130" alt="Phone view with the drawing above the text"> |
+| <img src="docs/desktop.png" width="380" alt="Desktop view in light mode"> | <img src="docs/dark.png" width="380" alt="Desktop view in dark mode"> | <img src="docs/mobile.png" width="130" alt="Phone view with the drawing above the text and the notes app below"> |
 
 <br>
 
@@ -56,14 +64,18 @@ Then open `index.html` in a browser. There is nothing to install.
 ## How it works
 
 ```text
-index.html     the page, with the drawing as inline SVG
-style.css      colours, layout, dark mode and the wide-screen layout
+index.html     the English page, with the drawing as inline SVG
+tr.html        the Turkish page, same structure
+style.css      colours, layout, animation, dark mode and the wide-screen layout
+images/        screenshot of the notes app
 favicon.svg    the same branch motif as a tab icon
 docs/          images for this README
 ```
 
 - **Colours are CSS variables.** Dark mode only changes the variables; no rule is written twice.
 - **The footer stays at the bottom** because `body` is a grid with the rows `auto 1fr auto`.
+- **One dash value draws every line.** Each path has `pathLength="1"`, so the same `stroke-dasharray` works
+  for all of them whatever their real length.
 - **Sizes scale with `clamp()`**, so the layout needs a single breakpoint, at 52rem.
 
 <br>
@@ -82,15 +94,16 @@ In December 2026 I reworked it:
 | Fixed 80% width and padding on every screen, narrow text on phones | Layout for phones and for wide screens |
 | The card moved on hover as if it were clickable | No false cues |
 | No description, icon or dark mode | All three added |
-| Page text in Turkish | Page text in English |
+| Turkish only | English and Turkish |
+| One card of text | Animated drawing, and a section for the notes app |
 
 <p align="center">
   <img src="docs/before.png" width="560" alt="The original page: a grey card under a navy header, with the footer in the middle of the screen">
   <br><sub>The original page</sub>
 </p>
 
-The introduction says the same thing as the original, translated from Turkish. I added a footer line saying that this is not the official site, and a
-`noindex` tag so search engines don't list it as one.
+The Turkish introduction is the original text, and the English one is its translation. I added a footer line
+saying that this is not the official site, and a `noindex` tag so search engines don't list it as one.
 
 <br>
 

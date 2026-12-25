@@ -6,6 +6,8 @@
     --text: #33415c;
     --branch: #8fb3cc;
     --trunk: #1d3557;
+    --band: #e8f0f6;
+    --link: #1d3557;
     --gutter: clamp(1.25rem, 5vw, 5rem);
 }
 
@@ -16,6 +18,8 @@
         --text: #c3d0de;
         --branch: #4a7391;
         --trunk: #dbe9f3;
+        --band: #15273f;
+        --link: #cfe3f1;
     }
 }
 
@@ -47,10 +51,33 @@ body {
     background-color: var(--navy);
 }
 
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.language {
+    padding: 0.5rem 0;
+    color: inherit;
+    text-underline-offset: 0.25em;
+}
+
+a:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+}
+
 .logo {
     font-size: 1.5rem;
     font-weight: 700;
     letter-spacing: 0.01em;
+}
+
+main {
+    display: grid;
+    grid-template-rows: 1fr auto;
 }
 
 /* Intro: stacked on phones */
@@ -117,6 +144,102 @@ h1 {
     color: var(--heading);
 }
 
+/* The branches grow in from the left, then join the trunk. Plays once. */
+@media (prefers-reduced-motion: no-preference) {
+    .branches path {
+        stroke-dasharray: 1;
+        animation: draw 1.4s ease-out backwards;
+    }
+
+    .branch path {
+        animation-delay: 0.2s;
+    }
+
+    .commit,
+    .head {
+        animation: appear 0.4s ease-out 1.2s backwards;
+    }
+}
+
+@keyframes draw {
+    from {
+        stroke-dashoffset: 1;
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+    }
+}
+
+/* Second project */
+.project {
+    display: grid;
+    gap: 2.5rem;
+    padding: 3rem var(--gutter);
+    background-color: var(--band);
+}
+
+h2 {
+    max-width: 16em;
+    margin-bottom: 1rem;
+    font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: var(--heading);
+    text-wrap: balance;
+}
+
+.project-text p,
+.project-text ul {
+    max-width: 36em;
+    margin-bottom: 1.25rem;
+}
+
+.project-text ul {
+    padding-left: 1.25rem;
+}
+
+.project-text li {
+    margin-bottom: 0.25rem;
+}
+
+.project-text .links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    margin-bottom: 0;
+}
+
+.links a {
+    padding-block: 0.625rem;
+    color: var(--link);
+    text-underline-offset: 0.25em;
+}
+
+.links .button {
+    padding-inline: 1.25rem;
+    border-radius: 0.375rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--band);
+    background-color: var(--link);
+}
+
+.links .button:hover {
+    text-decoration: underline;
+}
+
+.phone {
+    justify-self: center;
+    width: 14rem;
+    height: auto;
+    border: 6px solid #0b1626;
+    border-radius: 1.5rem;
+}
+
 .site-footer {
     display: flex;
     flex-wrap: wrap;
@@ -141,5 +264,18 @@ h1 {
 
     .intro {
         padding-left: clamp(1.5rem, 3vw, 3rem);
+    }
+
+    /* Same columns as the intro, so both texts share a left edge */
+    .project {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        align-items: center;
+        gap: 0;
+        padding-inline: 0;
+    }
+
+    .project-text {
+        order: 1;
+        padding-inline: clamp(1.5rem, 3vw, 3rem) var(--gutter);
     }
 }

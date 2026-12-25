@@ -9,45 +9,72 @@
     <meta name="robots" content="noindex">
     <meta name="color-scheme" content="light dark">
     <meta name="theme-color" content="#1d3557">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="UNIDEV Software">
+    <meta property="og:description" content="A platform that brings young developers together. Task submission by Safiye Özkan.">
+    <meta property="og:image" content="https://raw.githubusercontent.com/sayko89/UNIDEV-Static-Website/main/docs/hero.png">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header class="site-header">
         <p class="logo">UNIDEV Software</p>
+        <a class="language" href="tr.html" lang="tr" hreflang="tr">Türkçe</a>
     </header>
 
-    <main class="hero">
-        <!-- Branches joining one trunk: "brings developers together". Decorative only. -->
-        <svg class="branches" viewBox="0 0 600 480" aria-hidden="true" focusable="false">
-            <g class="branch">
-                <path d="M0 40H190C290 40 290 240 390 240"/>
-                <path d="M0 107H90C170 107 170 240 250 240"/>
-                <path d="M0 174H20C80 174 80 240 140 240"/>
-                <path d="M0 306H60C130 306 130 240 200 240"/>
-                <path d="M0 373H150C235 373 235 240 320 240"/>
-                <path d="M0 440H260C360 440 360 240 460 240"/>
-            </g>
-            <path class="trunk" d="M0 240H586"/>
-            <g class="commit">
-                <circle cx="70" cy="40" r="8"/>
-                <circle cx="170" cy="40" r="8"/>
-                <circle cx="60" cy="107" r="8"/>
-                <circle cx="30" cy="306" r="8"/>
-                <circle cx="110" cy="373" r="8"/>
-                <circle cx="90" cy="440" r="8"/>
-                <circle cx="225" cy="440" r="8"/>
-            </g>
-            <circle class="head" cx="572" cy="240" r="18"/>
-        </svg>
+    <main>
+        <div class="hero">
+            <!-- Branches joining one trunk: "brings developers together". Decorative only. -->
+            <svg class="branches" viewBox="0 0 600 480" aria-hidden="true" focusable="false">
+                <g class="branch">
+                    <path pathLength="1" d="M0 40H190C290 40 290 240 390 240"/>
+                    <path pathLength="1" d="M0 107H90C170 107 170 240 250 240"/>
+                    <path pathLength="1" d="M0 174H20C80 174 80 240 140 240"/>
+                    <path pathLength="1" d="M0 306H60C130 306 130 240 200 240"/>
+                    <path pathLength="1" d="M0 373H150C235 373 235 240 320 240"/>
+                    <path pathLength="1" d="M0 440H260C360 440 360 240 460 240"/>
+                </g>
+                <path class="trunk" pathLength="1" d="M0 240H586"/>
+                <g class="commit">
+                    <circle cx="70" cy="40" r="8"/>
+                    <circle cx="170" cy="40" r="8"/>
+                    <circle cx="60" cy="107" r="8"/>
+                    <circle cx="30" cy="306" r="8"/>
+                    <circle cx="110" cy="373" r="8"/>
+                    <circle cx="90" cy="440" r="8"/>
+                    <circle cx="225" cy="440" r="8"/>
+                </g>
+                <circle class="head" cx="572" cy="240" r="18"/>
+            </svg>
 
-        <div class="intro">
-            <h1>Welcome to UNIDEV Software</h1>
-            <p>
-                <strong>UNIDEV Software</strong> is a platform under <em>UNILAB Vision</em> that brings young,
-                dynamic developers together to build innovative projects.
-            </p>
+            <div class="intro">
+                <h1>Welcome to UNIDEV Software</h1>
+                <p>
+                    <strong>UNIDEV Software</strong> is a platform under <em>UNILAB Vision</em> that brings young,
+                    dynamic developers together to build innovative projects.
+                </p>
+            </div>
         </div>
+
+        <section class="project" aria-labelledby="project-title">
+            <div class="project-text">
+                <h2 id="project-title">Also built for UNIDEV: a notes app</h2>
+                <p>
+                    UNIDEV Notlar is Safiye Özkan's answer to UNIDEV's mobile developer task. It is written in
+                    Flutter and runs on Android, iOS and the web. The app is in Turkish.
+                </p>
+                <ul>
+                    <li>Notes with categories, search and filters</li>
+                    <li>Reminders with a calendar and a list of what is coming up</li>
+                    <li>Works offline, no account needed</li>
+                </ul>
+                <p class="links">
+                    <a class="button" href="https://sayko89.github.io/UNIDEV---Mobile-Notes-App/?demo=1">Try it in the browser</a>
+                    <a href="https://github.com/sayko89/UNIDEV---Mobile-Notes-App">See the code</a>
+                </p>
+            </div>
+            <img class="phone" src="images/notes-app.webp" width="585" height="1266" loading="lazy" alt="The notes app's home screen: upcoming reminders, a search field, category filters and a list of notes.">
+        </section>
     </main>
 
     <footer class="site-footer">
